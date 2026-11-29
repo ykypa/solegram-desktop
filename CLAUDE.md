@@ -72,19 +72,37 @@ private-ci к Solegram **не относятся**, вместо них — пр
 
    `silent` — без вопросов (пересобирает устаревшие стадии сам).
    Debug-библиотеки собираются всегда, `skip-release` пропускает Release.
-2. Конфигурация (api_id — из файла владельца, см. ниже), из `tdesktop\Telegram`:
+2. Конфигурация (api_id берётся из файла владельца сам, см. ниже), из `tdesktop\Telegram`:
 
-       configure.bat x64 -D TDESKTOP_API_ID=... -D TDESKTOP_API_HASH=...
+       configure.bat x64
 
 3. Сборка: `cmake --build out --config Release --target Telegram`
-   (или Debug). Результат — `out\Release\`.
+   (или Debug). CMake-цель по-прежнему называется `Telegram`, но exe на
+   Windows — `Solegram.exe`. Результат — `out\Release\`.
+
+Известные грабли:
+- Пока идёт большой `git push`, канал забит и pacman (MSYS2) в prepare падает
+  по тайм-аутам зеркал. Не запускать prepare параллельно с пушем.
+- После такого падения папку `ThirdParty\msys64` может держать фоновый процесс —
+  подождать и удалить её вручную, потом перезапустить prepare.
+- Пуш всей истории одним запросом падает с HTTP 408 — пушить частями
+  (`git push origin <коммит>:refs/heads/main` по ~3000 коммитов).
 
 ### Секреты (api_id/api_hash)
 
-Файл кладёт владелец **вне репозитория**. План: `C:\Users\pauch\solegram_desktop\secrets\`
-(не внутри `tdesktop\`). Значения передаются в configure скриптом-обёрткой,
-никогда не печатаются в лог/чат и не попадают в git. `out/CMakeCache.txt`
-содержит значения — `out/` уже в `.gitignore`, не коммитить и не выкладывать.
+Файл кладёт владелец **вне репозитория**:
+`C:\Users\pauch\solegram_desktop\secrets\solegram_api.cmake` (рядом с `tdesktop\`).
+Формат — две строки CMake:
+
+    set(TDESKTOP_API_ID <число>)
+    set(TDESKTOP_API_HASH "<hash>")
+
+`Telegram/cmake/telegram_options.cmake` подключает его сам (путь можно
+переопределить переменной CMake или окружения `SOLEGRAM_API_FILE` — для CI),
+поэтому configure запускается **без** `-D TDESKTOP_API_*`, и значения не попадают
+в `CMakeCache.txt`. Файл никогда не читать вслух, не печатать, не коммитить.
+Сгенерированные файлы сборки в `out/` содержат значения — `out/` в `.gitignore`,
+не выкладывать. `TDESKTOP_API_TEST=ON` теперь ошибка сборки.
 
 ## План работ
 
@@ -105,9 +123,38 @@ private-ci к Solegram **не относятся**, вместо них — пр
 - `Telegram/SourceFiles/core/version.h` — версия (основа: tdesktop v7.4.7).
 - `Telegram/cmake/telegram_options.cmake` — api_id/api_hash, `TDESKTOP_API_TEST`.
 - `Telegram/build/prepare/prepare.py` — подготовка зависимостей.
+- `CMakeLists.txt` (корень) — принудительно выключены автообновление и отчёты о сбоях.
+- `Telegram/CMakeLists.txt` — имя exe (`output_name`, на Windows `Solegram`).
+- `Telegram/Resources/winrc/Telegram.rc` — сведения о файле exe.
+- `Telegram/Resources/art/` — иконки; перерисовываются скриптом
+  `Telegram/build/solegram/make_icons.ps1` (System.Drawing, без доп. программ).
+- `Telegram/Resources/langs/lang.strings` — английские строки по умолчанию.
+  Другие языки приходят с серверов Telegram (облачные языковые пакеты) и там
+  останется «Telegram Desktop» — нужна своя подмена строк (задача на будущее).
+- `Telegram/SourceFiles/platform/win/windows_app_user_model_id.cpp`,
+  `specific_win.cpp`, `wallet_protection_win.cpp` — имена ярлыков,
+  AppUserModelID, хранилище учётных данных: все переименованы, чтобы не
+  пересекаться с установленным настоящим Telegram.
+- `Telegram/SourceFiles/core/application.cpp` (`RegisterUrlScheme`) — регистрация
+  ссылок `tg://`, `ton://`, `tonsite://` под именем `solegram`.
+- `Telegram/SourceFiles/boxes/about_box.cpp` — окно «О программе».
+
+## Ребрендинг: что ещё осталось
+
+- Анимация самолётика на экране входа (`Resources/icons/intro_plane_*`) и прочие
+  картинки с логотипом Telegram.
+- Цвета интерфейса (акцент `#FF5B3A` вместо синего) — `Resources/colors.palette`.
+- Подмена строк с «Telegram Desktop» в облачных языковых пакетах (в т.ч. русском).
+- Файлы Linux/macOS (desktop-файлы, plist, bundle id) — при переходе к CI.
 
 ## Что сделано
 
 - 2026-11-29: проверена машина, установлены Python 3.13 и VS 2026 (C++, MSVC 14.44,
   SDK 26100). Склонирован tdesktop, ветка `main` от тега v7.4.7, запушена в
   ykypa/solegram-desktop. Заведён этот файл.
+- 2026-11-29: ребрендинг, часть 1 — имя «Solegram Desktop», `Solegram.exe`, новый
+  AppId `{CE559A8B-D2F1-48DE-996F-F3C4F21A4F71}`, данные в `%APPDATA%\Solegram Desktop`,
+  свои имена ярлыков/AppUserModelID, иконки с полусолнцем, «О программе» со
+  ссылками на наш репозиторий, api_id из файла владельца, запрет тестовых ключей,
+  автообновление и отчёты о сбоях Telegram выключены. Запущена подготовка
+  библиотек (prepare). Сборка ещё не проверялась.

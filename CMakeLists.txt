@@ -19,8 +19,8 @@ endif()
 project(Telegram
     LANGUAGES C CXX
     VERSION ${desktop_app_version_cmake}
-    DESCRIPTION "Official Telegram Desktop messenger"
-    HOMEPAGE_URL "https://desktop.telegram.org"
+    DESCRIPTION "Solegram Desktop, an unofficial Telegram client"
+    HOMEPAGE_URL "https://github.com/ykypa/solegram-desktop"
 )
 
 if (APPLE)
@@ -42,6 +42,10 @@ get_filename_component(cmake_helpers_loc "cmake" REALPATH)
 if (NOT DESKTOP_APP_USE_PACKAGED AND WIN32)
     set(Python3_EXECUTABLE ${CMAKE_CURRENT_SOURCE_DIR}/../ThirdParty/python/Scripts/python)
 endif()
+
+# Solegram: never use Telegram's update server or crash report upload.
+set(DESKTOP_APP_DISABLE_AUTOUPDATE ON CACHE BOOL "Disable autoupdate." FORCE)
+set(DESKTOP_APP_DISABLE_CRASH_REPORTS ON CACHE BOOL "Disable crash report generation." FORCE)
 
 include(cmake/variables.cmake)
 include(cmake/nice_target_sources.cmake)

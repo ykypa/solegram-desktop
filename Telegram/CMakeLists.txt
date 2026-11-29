@@ -3001,6 +3001,11 @@ else()
     set(output_name "Telegram")
 endif()
 
+# Solegram: Windows executable is Solegram.exe
+if (WIN32)
+    set(output_name "Solegram")
+endif()
+
 if (CMAKE_GENERATOR STREQUAL Xcode)
     set(bundle_identifier_plist "$(PRODUCT_BUNDLE_IDENTIFIER)")
 else()

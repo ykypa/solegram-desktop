@@ -4,36 +4,41 @@
 # For license and copyright information please follow this link:
 # https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
-option(TDESKTOP_API_TEST "Use test API credentials." OFF)
+option(TDESKTOP_API_TEST "Not supported in Solegram." OFF)
 option(TDESKTOP_BUILD_UPDATE_TESTS "Build the focused update verification test." OFF)
 set(TDESKTOP_API_ID "0" CACHE STRING "Provide 'api_id' for the Telegram API access.")
 set(TDESKTOP_API_HASH "" CACHE STRING "Provide 'api_hash' for the Telegram API access.")
 
+# Solegram: test or official Telegram credentials are never used.
 if (TDESKTOP_API_TEST)
-    set(TDESKTOP_API_ID 17349)
-    set(TDESKTOP_API_HASH 344583e45741c457fe1862106095a5eb)
+    message(FATAL_ERROR "TDESKTOP_API_TEST is not supported in Solegram builds.")
+endif()
+
+# Solegram: credentials come from a file outside the repository, so they never
+# land in git or in CMakeCache.txt. The file holds two lines:
+#   set(TDESKTOP_API_ID <number>)
+#   set(TDESKTOP_API_HASH "<hash>")
+# Default location: <BuildPath>/secrets/solegram_api.cmake, next to tdesktop.
+# CI can point SOLEGRAM_API_FILE (CMake or environment variable) elsewhere.
+if (NOT SOLEGRAM_API_FILE AND DEFINED ENV{SOLEGRAM_API_FILE})
+    set(SOLEGRAM_API_FILE "$ENV{SOLEGRAM_API_FILE}")
+endif()
+if (NOT SOLEGRAM_API_FILE)
+    get_filename_component(SOLEGRAM_API_FILE
+        "${CMAKE_SOURCE_DIR}/../secrets/solegram_api.cmake" ABSOLUTE)
+endif()
+if (EXISTS "${SOLEGRAM_API_FILE}")
+    include("${SOLEGRAM_API_FILE}")
+    message(STATUS "Solegram API credentials: loaded from the secrets file.")
 endif()
 
 if (TDESKTOP_API_ID STREQUAL "0" OR TDESKTOP_API_HASH STREQUAL "")
     message(FATAL_ERROR
     " \n"
-    " PROVIDE: -D TDESKTOP_API_ID=[API_ID] -D TDESKTOP_API_HASH=[API_HASH]\n"
-    " \n"
-    " > To build your version of Telegram Desktop you're required to provide\n"
-    " > your own 'api_id' and 'api_hash' for the Telegram API access.\n"
-    " >\n"
-    " > How to obtain your 'api_id' and 'api_hash' is described here:\n"
-    " > https://core.telegram.org/api/obtaining_api_id\n"
-    " >\n"
-    " > If you're building the application not for deployment,\n"
-    " > but only for test purposes you can use TEST ONLY credentials,\n"
-    " > which are very limited by the Telegram API server:\n"
-    " >\n"
-    " > api_id: 17349\n"
-    " > api_hash: 344583e45741c457fe1862106095a5eb\n"
-    " >\n"
-    " > Your users will start getting internal server errors on login\n"
-    " > if you deploy an app using those 'api_id' and 'api_hash'.\n"
+    " Solegram API credentials not found.\n"
+    " Put them into ${SOLEGRAM_API_FILE}:\n"
+    "   set(TDESKTOP_API_ID <number>)\n"
+    "   set(TDESKTOP_API_HASH \"<hash>\")\n"
     " ")
 endif()
 
