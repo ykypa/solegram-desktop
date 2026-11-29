@@ -74,3 +74,14 @@ settings.local.json
 
 # Generated changelog page (built by CI, deployed to GitHub Pages)
 /docs/changelog/
+
+# Solegram: secrets never go to git
+/secrets/
+*.secret
+*.secrets
+solegram_api*.txt
+api_credentials*.txt
+*.pfx
+*.p12
+*.pem
+*.key
