@@ -46,6 +46,11 @@ endif()
 # Solegram: never use Telegram's update server or crash report upload.
 set(DESKTOP_APP_DISABLE_AUTOUPDATE ON CACHE BOOL "Disable autoupdate." FORCE)
 set(DESKTOP_APP_DISABLE_CRASH_REPORTS ON CACHE BOOL "Disable crash report generation." FORCE)
+# Solegram: no debug info embedded into every Release object file. Upstream
+# uses /Z7 there, which makes the Release build need 50+ GB of disk.
+set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT
+    "$<$<CONFIG:Debug>:ProgramDatabase>"
+    CACHE STRING "" FORCE)
 
 include(cmake/variables.cmake)
 include(cmake/nice_target_sources.cmake)

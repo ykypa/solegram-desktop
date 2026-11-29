@@ -62,9 +62,11 @@ private-ci к Solegram **не относятся**, вместо них — пр
 
 ## Сборка
 
-Все команды — в терминале, инициализированном так (x64, набор 14.44 обязателен):
+Все команды — в терминале, инициализированном так (x64, набор 14.44 обязателен,
+`VSLANG=1033` обязателен — Windows и VS на русском, а configure FFmpeg понимает
+только английский вывод cl.exe; английский языковой пакет VS установлен):
 
-    %comspec% /k "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+    %comspec% /k "set VSLANG=1033 && "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44"
 
 1. Зависимости (часы; повторный запуск пропускает готовое), из BuildPath:
 
@@ -76,15 +78,25 @@ private-ci к Solegram **не относятся**, вместо них — пр
 
        configure.bat x64
 
-3. Сборка: `cmake --build out --config Release --target Telegram`
+3. Сборка: `cmake --build out --config Release --target Telegram -- /m:1`
    (или Debug). CMake-цель по-прежнему называется `Telegram`, но exe на
-   Windows — `Solegram.exe`. Результат — `out\Release\`.
+   Windows — `Solegram.exe`. Результат — `out\Release\Solegram.exe` (~255 МБ).
+   `/m:1` обязателен на этой машине (16 ГБ ОЗУ): без него параллельные проекты
+   по 8 cl.exe с PCH по 0,5 ГБ съедают память (ошибка C1060). Полная сборка
+   Release с нуля — около 1,5 ч.
+
+Место: `Libraries\` ~49 ГБ, `out\` после Release ~20 ГБ. Отладочная информация
+в Release выключена в корневом `CMakeLists.txt` (upstream встраивает /Z7 в
+каждый .obj — это 50+ ГБ и переполнение диска).
 
 Известные грабли:
 - Пока идёт большой `git push`, канал забит и pacman (MSYS2) в prepare падает
   по тайм-аутам зеркал. Не запускать prepare параллельно с пушем.
 - После такого падения папку `ThirdParty\msys64` может держать фоновый процесс —
   подождать и удалить её вручную, потом перезапустить prepare.
+- Установщик VS (`setup.exe modify ... --passive`) нужно запускать с правами
+  администратора и когда не висят фоновые `MSBuild.exe`/`vctip.exe` от сборки
+  (иначе коды 5007 / 8006).
 - Пуш всей истории одним запросом падает с HTTP 408 — пушить частями
   (`git push origin <коммит>:refs/heads/main` по ~3000 коммитов).
 
@@ -158,3 +170,9 @@ private-ci к Solegram **не относятся**, вместо них — пр
   ссылками на наш репозиторий, api_id из файла владельца, запрет тестовых ключей,
   автообновление и отчёты о сбоях Telegram выключены. Запущена подготовка
   библиотек (prepare). Сборка ещё не проверялась.
+- 2026-11-29: подготовка библиотек прошла (35/35), первая сборка Release
+  успешна: `out\Release\Solegram.exe`, сведения о файле — Solegram Desktop.
+  Запуск ещё не проверен: ждёт решения владельца про перехват `tg://`
+  (на ПК стоит настоящий Telegram, он сейчас обработчик ссылок; Solegram при
+  первом запуске перерегистрирует `tg://` на себя — `autoRegisterUrlScheme`
+  в `core/application.cpp`).
