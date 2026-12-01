@@ -29,6 +29,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "mainwidget.h" // session->content()->windowShown().
 #include "platform/platform_specific.h"
 #include "platform/platform_window_title.h"
+#include "solegram/solegram_app_icons.h"
 #include "storage/localstorage.h"
 #include "tray.h"
 #include "ui/boxes/confirm_box.h"
@@ -146,14 +147,13 @@ base::options::toggle OptionDisableTouchbar({
 const char kOptionNewWindowsSizeAsFirst[] = "new-windows-size-as-first";
 const char kOptionDisableTouchbar[] = "touchbar-disabled";
 
+// Solegram: the logo is the app icon the user picked (Solegram app icons).
 const QImage &Logo() {
-	static const auto result = QImage(u":/gui/art/logo_256.png"_q);
-	return result;
+	return Solegram::AppIcons::Logo();
 }
 
 const QImage &LogoNoMargin() {
-	static const auto result = QImage(u":/gui/art/logo_256_no_margin.png"_q);
-	return result;
+	return Solegram::AppIcons::LogoNoMargin();
 }
 
 void ConvertIconToBlack(QImage &image) {

@@ -79,6 +79,7 @@ set(style_files
     settings/sections/settings_local_storage.style
     settings/sections/settings_active_sessions.style
     settings/sections/settings_premium.style
+    solegram/solegram.style
     ui/controls/filter_link_header.style
     media/view/media_view.style
     overview/overview.style

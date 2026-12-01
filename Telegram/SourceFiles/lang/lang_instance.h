@@ -54,6 +54,9 @@ public:
 	void switchToId(const Language &language);
 	void switchToCustomFile(const QString &filePath);
 
+	// Solegram: own strings and app name over the current language pack.
+	void applySolegram();
+
 	Instance(const Instance &other) = delete;
 	Instance &operator=(const Instance &other) = delete;
 	Instance(Instance &&other) = default;

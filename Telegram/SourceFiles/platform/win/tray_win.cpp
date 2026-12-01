@@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "core/version.h"
 #include "lang/lang_keys.h"
 #include "main/main_session.h"
+#include "solegram/solegram_app_icons.h"
 #include "storage/localstorage.h"
 #include "tray.h"
 #include "ui/painter.h"
@@ -110,6 +111,16 @@ bool DarkTasbarValueValid/* = false*/;
 	static auto ScaledLogoNoMargin = base::flat_map<int, QImage>();
 	static auto ScaledLogoDark = base::flat_map<int, QImage>();
 	static auto ScaledLogoLight = base::flat_map<int, QImage>();
+
+	// Solegram: the app icon can change while the app runs.
+	static auto IconGeneration = Solegram::AppIcons::Generation();
+	if (IconGeneration != Solegram::AppIcons::Generation()) {
+		IconGeneration = Solegram::AppIcons::Generation();
+		ScaledLogo.clear();
+		ScaledLogoNoMargin.clear();
+		ScaledLogoDark.clear();
+		ScaledLogoLight.clear();
+	}
 
 	const auto darkMode = IsDarkTaskbar();
 	auto &scaled = (monochrome && darkMode)

@@ -1,0 +1,20 @@
+/*
+This file is part of Solegram Desktop,
+an unofficial desktop client based on Telegram Desktop.
+
+For license and copyright information please follow this link:
+https://github.com/ykypa/solegram-desktop/blob/main/LEGAL
+*/
+using "ui/basic.style";
+using "ui/menu_icons.style";
+
+menuIconSolegram: icon {{ "solegram/menu_solegram", menuIconColor }};
+
+sgAppIconSize: 56px;
+sgAppIconCellWidth: 88px;
+sgAppIconCellHeight: 96px;
+sgAppIconLabelTop: 66px;
+sgAppIconLabelFont: font(12px);
+sgAppIconRing: 2px;
+sgAppIconRingSkip: 3px;
+sgAppIconGridPadding: margins(18px, 4px, 18px, 4px);

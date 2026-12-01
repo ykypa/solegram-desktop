@@ -1,0 +1,63 @@
+/*
+Solegram Desktop: Russian strings put over any Russian language pack
+(the cloud packs of Telegram do not have Solegram's own strings).
+*/
+
+"lng_open_from_tray" = "Открыть Solegram";
+"lng_quit_from_tray" = "Закрыть Solegram";
+"lng_tray_icon_text" = "Solegram продолжает работать здесь,\nэто можно изменить в настройках.\nЕсли значок исчезнет из трея,\nего можно вернуть из скрытых значков.";
+"lng_sure_save_language" = "Solegram перезапустится, чтобы сменить язык";
+"lng_settings_auto_start" = "Запускать Solegram при старте системы";
+"lng_settings_add_sendto" = "Добавить Solegram в меню «Отправить»";
+"lng_settings_passcode_lock_app" = "Блокировать Solegram код-паролем";
+"lng_passcode_unlock_about" = "Разблокируйте Solegram, чтобы продолжить.";
+"lng_passcode_winhello_unlock" = "Solegram хочет разблокироваться через Windows Hello.";
+"lng_download_path_default_radio" = "Папка Solegram в системной папке «Загрузки»";
+"lng_local_storage_device_telegram" = "Кэш Solegram";
+"lng_about_text1" = "Solegram — неофициальный бесплатный клиент\nна основе {api_link} и Telegram Desktop.";
+"lng_intro_about" = "Добро пожаловать в Solegram Desktop —\nнеофициальный клиент Telegram.";
+
+"lng_sg_settings" = "Solegram";
+"lng_sg_app_icon" = "Иконка приложения";
+"lng_sg_app_icon_about" = "Те же иконки, что в Solegram для Android. Иконка меняется у окна, на панели задач и в трее.";
+"lng_sg_app_icon_colors" = "Цветные";
+"lng_sg_app_icon_material" = "Material You";
+"lng_sg_app_icon_themed" = "Тематические";
+"lng_sg_app_icon_seasonal" = "Сезонная иконка";
+"lng_sg_app_icon_seasonal_about" = "Хэллоуин с 25 октября по 1 ноября, Новый год с 20 декабря по 10 января. Потом вернётся ваша иконка.";
+"lng_sg_icon_sunset" = "Закат";
+"lng_sg_icon_gold" = "Золото";
+"lng_sg_icon_ocean" = "Океан";
+"lng_sg_icon_aurora" = "Аврора";
+"lng_sg_icon_ember" = "Пламя";
+"lng_sg_icon_midnight" = "Полночь";
+"lng_sg_icon_sakura" = "Сакура";
+"lng_sg_icon_mint" = "Мята";
+"lng_sg_icon_lavender" = "Лаванда";
+"lng_sg_icon_snow" = "Снег";
+"lng_sg_icon_graphite" = "Графит";
+"lng_sg_icon_m3sky" = "Небо";
+"lng_sg_icon_m3sage" = "Шалфей";
+"lng_sg_icon_m3rose" = "Роза";
+"lng_sg_icon_m3apricot" = "Абрикос";
+"lng_sg_icon_m3lilac" = "Сирень";
+"lng_sg_icon_m3teal" = "Бирюза";
+"lng_sg_icon_m3night" = "Ночь";
+"lng_sg_icon_m3paper" = "Бумага";
+"lng_sg_icon_halloween" = "Хэллоуин";
+"lng_sg_icon_newyear" = "Новый год";
+"lng_sg_icon_spring" = "Весна";
+"lng_sg_icon_summer" = "Лето";
+"lng_sg_icon_space" = "Космос";
+"lng_sg_icon_noir" = "Чёрное золото";
+"lng_sg_icon_agency" = "Космическое агентство";
+"lng_sg_icon_comic" = "Комикс";
+"lng_sg_icon_money" = "Деньги";
+"lng_sg_icon_lab" = "Химическая лаборатория";
+"lng_sg_icon_backrooms" = "Закулисье";
+"lng_sg_icon_dalgona" = "Дальгона";
+"lng_sg_icon_door" = "Фиолетовая дверь";
+"lng_sg_icon_pixel" = "8 бит";
+"lng_sg_icon_notebook" = "Тетрадка";
+"lng_sg_icon_holo" = "Голограмма";
+"lng_sg_icon_holo_light" = "Голограмма светлая";

@@ -13,6 +13,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/boxes/confirm_box.h"
 #include "ui/text/text_utilities.h"
 #include "lang/lang_file_parser.h"
+#include "solegram/solegram_lang.h"
 #include "lang/lang_tag.h" // kTextCommandLangTag.
 #include "base/platform/base_platform_info.h"
 #include "base/qthelp_regex.h"
@@ -262,6 +263,35 @@ void Instance::switchToId(const Language &data) {
 	updatePluralRules();
 }
 
+void Instance::applySolegram() {
+	if (_derived) {
+		_derived->applySolegram();
+		return;
+	}
+	for (auto &value : _values) {
+		if (value.contains(u"Telegram Desktop"_q)) {
+			value = Solegram::Lang::Rebrand(std::move(value));
+		}
+	}
+	auto ids = std::vector<QString>{ LanguageIdOrDefault(_id) };
+	if (_base) {
+		ids.push_back(_base->_id);
+	}
+	ids.push_back(_pluralId);
+	for (const auto &id : ids) {
+		const auto &overrides = Solegram::Lang::Overrides(id);
+		if (overrides.empty()) {
+			continue;
+		}
+		for (const auto &[key, value] : overrides) {
+			ParseKeyValue(key, value, [&](ushort key, QString &&value) {
+				_values[key] = std::move(value);
+			});
+		}
+		break;
+	}
+}
+
 void Instance::setBaseId(const QString &baseId, const QString &pluralId) {
 	if (baseId.isEmpty()) {
 		_base = nullptr;
@@ -302,6 +332,7 @@ void Instance::reset(const Language &data) {
 	}
 	ranges::fill(_nonDefaultSet, 0);
 	updateChoosingStickerReplacement();
+	applySolegram();
 
 	_idChanges.fire_copy(_id);
 }
@@ -548,6 +579,7 @@ void Instance::fillFromSerialized(
 	}
 	updatePluralRules();
 	updateChoosingStickerReplacement();
+	applySolegram();
 
 	_idChanges.fire_copy(_id);
 }
@@ -697,6 +729,7 @@ void Instance::applyDifferenceToMe(
 			resetValue(key);
 		});
 	}
+	applySolegram();
 	if (!_derived) {
 		_updated.fire({});
 	} else {

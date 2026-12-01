@@ -23,8 +23,8 @@ function Add-Capsule($path, [double]$x1, [double]$x2, [double]$y1, [double]$y2) 
 }
 
 function New-Icon([int]$size, [double]$circle, [double]$markScale) {
-    # $circle: circle diameter as a fraction of the canvas.
-    # $markScale: how many 108-space units the circle diameter spans.
+    # $circle: side of the rounded square as a fraction of the canvas.
+    # $markScale: how many 108-space units the square side spans.
     $bmp = New-Object Drawing.Bitmap $size, $size, ([Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [Drawing.Graphics]::FromImage($bmp)
     $g.SmoothingMode = [Drawing.Drawing2D.SmoothingMode]::AntiAlias
@@ -34,8 +34,16 @@ function New-Icon([int]$size, [double]$circle, [double]$markScale) {
 
     $d = $size * $circle
     $o = ($size - $d) / 2
+    # Rounded square as on Android launchers: radius 20 of the visible 72.
     $brush = New-Object Drawing.SolidBrush $bg
-    $g.FillEllipse($brush, [single]$o, [single]$o, [single]$d, [single]$d)
+    $r = $d * 20.0 / 72.0
+    $box = New-Object Drawing.Drawing2D.GraphicsPath
+    $box.AddArc([single]$o, [single]$o, [single](2 * $r), [single](2 * $r), 180, 90)
+    $box.AddArc([single]($o + $d - 2 * $r), [single]$o, [single](2 * $r), [single](2 * $r), 270, 90)
+    $box.AddArc([single]($o + $d - 2 * $r), [single]($o + $d - 2 * $r), [single](2 * $r), [single](2 * $r), 0, 90)
+    $box.AddArc([single]$o, [single]($o + $d - 2 * $r), [single](2 * $r), [single](2 * $r), 90, 90)
+    $box.CloseFigure()
+    $g.FillPath($brush, $box)
 
     $k = $d / $markScale
     $g.TranslateTransform([single]($size / 2), [single]($size / 2))
@@ -66,7 +74,7 @@ function Save-Png($bmp, $name) {
     $bmp.Save((Join-Path $ArtDir $name), [Drawing.Imaging.ImageFormat]::Png)
 }
 
-# Same visual margin as the upstream icons: circle ~94% of the canvas.
+# Same visual margin as the upstream icons: ~94% of the canvas.
 # Small sizes get a larger mark so it stays readable.
 function Get-MarkScale([int]$size) {
     if ($size -le 24) { return 56.0 } elseif ($size -le 48) { return 64.0 } else { return 72.0 }

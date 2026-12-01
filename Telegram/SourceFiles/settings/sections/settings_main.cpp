@@ -55,6 +55,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "settings/sections/settings_notifications.h"
 #include "settings/sections/settings_premium.h"
 #include "settings/sections/settings_privacy_security.h"
+#include "settings/sections/settings_solegram.h"
 #include "settings/settings_builder.h"
 #include "settings/settings_codes.h"
 #include "settings/settings_common_session.h"
@@ -88,6 +89,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtGui/QGuiApplication>
 #include <QtGui/QWindow>
 
+#include "styles/style_solegram.h"
 #include "styles/style_chat_helpers.h"
 #include "styles/style_info.h"
 #include "styles/style_layers.h"
@@ -376,6 +378,14 @@ void BuildSectionButtons(SectionBuilder &builder) {
 			.keywords = { u"profile"_q, u"edit"_q, u"information"_q },
 		});
 	}
+
+	// Solegram: everything Solegram adds, first in the list.
+	builder.addSectionButton({
+		.title = tr::lng_sg_settings(),
+		.targetSection = SolegramId(),
+		.icon = { &st::menuIconSolegram },
+		.keywords = { u"solegram"_q, u"icon"_q },
+	});
 
 	builder.addSectionButton({
 		.title = tr::lng_settings_section_notify(),

@@ -2057,6 +2057,8 @@ PRIVATE
     settings/sections/settings_advanced.h
     settings/sections/settings_chat.cpp
     settings/sections/settings_chat.h
+    settings/sections/settings_solegram.cpp
+    settings/sections/settings_solegram.h
     settings/sections/settings_blocked_peers.cpp
     settings/sections/settings_blocked_peers.h
     settings/sections/settings_business.cpp
@@ -2120,6 +2122,12 @@ PRIVATE
     settings/sections/settings_shortcuts.h
     settings/sections/settings_websites.cpp
     settings/sections/settings_websites.h
+    solegram/solegram_app_icons.cpp
+    solegram/solegram_app_icons.h
+    solegram/solegram_lang.cpp
+    solegram/solegram_lang.h
+    solegram/solegram_settings.cpp
+    solegram/solegram_settings.h
     storage/details/storage_file_utilities.cpp
     storage/details/storage_file_utilities.h
     storage/details/storage_settings_scheme.cpp
@@ -2820,6 +2828,7 @@ PRIVATE
     qrc/telegram/export_rich.qrc
     qrc/telegram/picker.qrc
     qrc/telegram/telegram.qrc
+    qrc/telegram/solegram.qrc
     qrc/telegram/sounds.qrc
     qrc/telegram/tgw.qrc
     winrc/Telegram.rc

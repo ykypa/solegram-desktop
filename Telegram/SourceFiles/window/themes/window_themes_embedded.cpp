@@ -397,7 +397,27 @@ std::vector<EmbeddedScheme> EmbeddedThemes() {
 	};
 }
 
+QColor SolegramAccent(EmbeddedType type) {
+	// Solegram: the brand coral is the accent of every embedded theme
+	// until the user picks another one.
+	switch (type) {
+	case EmbeddedType::Night:
+	case EmbeddedType::NightGreen:
+		return style::ColorFromHex("ff6a48");
+	case EmbeddedType::Default:
+	case EmbeddedType::DayBlue:
+		break;
+	}
+	return style::ColorFromHex("ff5b3a");
+}
+
 std::vector<QColor> DefaultAccentColors(EmbeddedType type) {
+	auto result = DefaultAccentColorsTelegram(type);
+	result.insert(begin(result), SolegramAccent(type));
+	return result;
+}
+
+std::vector<QColor> DefaultAccentColorsTelegram(EmbeddedType type) {
 	const auto qColor = [](auto hex) {
 		return style::ColorFromHex(hex);
 	};
@@ -774,7 +794,9 @@ void AccentColors::clear(EmbeddedType type) {
 
 std::optional<QColor> AccentColors::get(EmbeddedType type) const {
 	const auto i = _data.find(type);
-	return (i != end(_data)) ? std::make_optional(i->second) : std::nullopt;
+	return (i != end(_data))
+		? std::make_optional(i->second)
+		: std::make_optional(SolegramAccent(type));
 }
 
 } // namespace Theme
